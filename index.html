@@ -49,6 +49,7 @@
     <a class="wordmark" href="#top">Shaikh’s Place</a>
     <nav aria-label="Sections">
       <ul class="nav__links">
+        <li><a href="#build">Build</a></li>
         <li><a href="#menu">Menu</a></li>
         <li><a href="#preorder">Preorder</a></li>
         <li><a href="#hours">Hours</a></li>
@@ -61,6 +62,7 @@
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
+    <div class="trail" aria-hidden="true"></div>
     <div class="container hero__grid">
       <div class="hero__copy">
         <h1 id="hero-title"><span class="hero__name">Shaikh’s Place.</span> <span class="hero__big">Open 24/7.</span></h1>
@@ -72,7 +74,7 @@
             <path transform="translate(48 0)" d="M11 1l2.9 6.6 7.1.6-5.4 4.7 1.6 7L11 16.3 4.8 19.9l1.6-7L1 8.2l7.1-.6z"/>
             <path transform="translate(72 0)" d="M11 1l2.9 6.6 7.1.6-5.4 4.7 1.6 7L11 16.3 4.8 19.9l1.6-7L1 8.2l7.1-.6z"/>
           </g><path transform="translate(96 0)" fill="none" stroke="currentColor" stroke-width="1.5" d="M11 1l2.9 6.6 7.1.6-5.4 4.7 1.6 7L11 16.3 4.8 19.9l1.6-7L1 8.2l7.1-.6z"/></svg>
-        </span>4.0 stars from 672 Google reviews</p>
+        </span><span><span class="odo" data-odo>4.0</span> stars from <span class="odo" data-odo>672</span> Google reviews</span></p>
         <div class="actions">
           <a class="btn btn--primary" href="tel:+17183752572">Call the bakery</a>
           <a class="btn" href="https://www.google.com/maps/place/Shaikh%27s+Place/data=!4m7!3m6!1s0x89c2448c60cf76d1:0x1360a9787d3bb9db!8m2!3d40.5989853!4d-73.9562163!16s%2Fg%2F1thd2q7c!19sChIJ0XbPYIxEwokR27k7fXipYBM?hl=en" target="_blank" rel="noopener">Get directions</a>
@@ -98,6 +100,130 @@
           <li>Example: bagels</li>
           <li>Example: coffee</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stk" id="build" data-mode="bagel" aria-labelledby="build-title">
+    <div class="container">
+      <div class="stk__head">
+        <h2 id="build-title">Build your order.</h2>
+        <div class="stk__toggle" role="group" aria-label="Example to build" hidden>
+          <button type="button" class="stk__mode" data-mode="bagel" aria-pressed="true">Example: sesame bagel</button>
+          <button type="button" class="stk__mode" data-mode="donut" aria-pressed="false">Example: glazed donut</button>
+        </div>
+      </div>
+      <div class="stk__grid">
+        <ol class="stk__steps">
+          <li class="stk__step" data-step="1">
+            <h3><span class="is-bagel">Bottom half.</span><span class="is-donut">The ring.</span></h3>
+            <p><span class="is-bagel">The base.</span><span class="is-donut">Example: raised dough.</span></p>
+          </li>
+          <li class="stk__step" data-step="2">
+            <h3><span class="is-bagel">The spread.</span><span class="is-donut">Fried golden.</span></h3>
+            <p><span class="is-bagel">Example: cream cheese.</span><span class="is-donut">Example: a golden fry.</span></p>
+          </li>
+          <li class="stk__step" data-step="3">
+            <h3><span class="is-bagel">The fillings.</span><span class="is-donut">The glaze.</span></h3>
+            <p><span class="is-bagel">Example: lettuce and tomato.</span><span class="is-donut">Example: pink glaze.</span></p>
+          </li>
+          <li class="stk__step" data-step="4">
+            <h3><span class="is-bagel">Sesame top.</span><span class="is-donut">Sprinkles.</span></h3>
+            <p><span class="is-bagel">Order built.</span><span class="is-donut">Order built.</span></p>
+          </li>
+        </ol>
+
+        <figure class="stk__fig">
+          <svg class="stk__svg" viewBox="0 0 520 340" role="img" aria-labelledby="stk-svg-title">
+            <title id="stk-svg-title">Illustration of an example order stacking up layer by layer</title>
+            <ellipse class="stk-plate" cx="170" cy="318" rx="150" ry="14"/>
+            <g class="stk__set is-bagel">
+              <g class="stk__layer" data-layer="1">
+                <path class="stk-crust" d="M48 262 C48 302 82 310 170 310 C258 310 292 302 292 262 Z"/>
+                <path class="stk-crumb" d="M48 262 L292 262 L288 271 L52 271 Z"/>
+                <path class="stk-lead" d="M296 290 L326 300"/><text class="stk-label" x="332" y="306">Bottom half</text>
+              </g>
+              <g class="stk__layer" data-layer="2">
+                <path class="stk-cream" d="M54 262 C54 252 66 248 80 252 C94 244 110 252 124 248 C140 244 154 252 170 248 C186 244 200 252 216 248 C232 244 246 252 260 248 C274 246 286 252 286 262 Z"/>
+                <path class="stk-lead" d="M290 256 L326 262"/><text class="stk-label" x="332" y="268">Spread</text>
+              </g>
+              <g class="stk__layer" data-layer="3">
+                <path class="stk-leaf" d="M42 250 C50 236 62 246 74 238 C86 246 98 234 112 242 C126 232 138 244 152 236 C166 246 180 234 194 242 C208 232 220 244 234 236 C248 246 262 234 276 242 C286 236 296 242 298 250 C270 256 70 256 42 250 Z"/>
+                <rect class="stk-tomato" x="70" y="224" width="92" height="14" rx="7"/>
+                <rect class="stk-tomato" x="172" y="226" width="98" height="13" rx="6.5"/>
+                <path class="stk-lead" d="M298 236 L326 226"/><text class="stk-label" x="332" y="232">Fillings</text>
+              </g>
+              <g class="stk__layer" data-layer="4">
+                <path class="stk-crust" d="M50 222 C50 160 100 138 170 138 C240 138 290 160 290 222 Z"/>
+                <path class="stk-shine" d="M86 178 C104 156 132 150 152 150"/>
+                <g class="stk-seed">
+                  <ellipse cx="110" cy="170" rx="5" ry="2.6" transform="rotate(-20 110 170)"/>
+                  <ellipse cx="142" cy="156" rx="5" ry="2.6" transform="rotate(10 142 156)"/>
+                  <ellipse cx="176" cy="150" rx="5" ry="2.6" transform="rotate(-5 176 150)"/>
+                  <ellipse cx="208" cy="158" rx="5" ry="2.6" transform="rotate(25 208 158)"/>
+                  <ellipse cx="238" cy="172" rx="5" ry="2.6" transform="rotate(35 238 172)"/>
+                  <ellipse cx="126" cy="190" rx="5" ry="2.6" transform="rotate(-30 126 190)"/>
+                  <ellipse cx="160" cy="178" rx="5" ry="2.6" transform="rotate(15 160 178)"/>
+                  <ellipse cx="194" cy="182" rx="5" ry="2.6" transform="rotate(-15 194 182)"/>
+                  <ellipse cx="226" cy="196" rx="5" ry="2.6" transform="rotate(20 226 196)"/>
+                  <ellipse cx="90" cy="200" rx="5" ry="2.6" transform="rotate(-40 90 200)"/>
+                  <ellipse cx="258" cy="200" rx="5" ry="2.6" transform="rotate(40 258 200)"/>
+                  <ellipse cx="176" cy="206" rx="5" ry="2.6" transform="rotate(5 176 206)"/>
+                </g>
+                <path class="stk-lead" d="M282 180 L326 170"/><text class="stk-label" x="332" y="176">Sesame top</text>
+              </g>
+            </g>
+            <g class="stk__set is-donut">
+              <g class="stk__layer" data-layer="1">
+                <ellipse class="stk-dough-side" cx="170" cy="262" rx="124" ry="54"/>
+                <ellipse class="stk-dough" cx="170" cy="240" rx="124" ry="54"/>
+                <path class="stk-lead" d="M296 270 L326 300"/><text class="stk-label" x="332" y="306">Dough ring</text>
+              </g>
+              <g class="stk__layer" data-layer="2">
+                <ellipse class="stk-fried-side" cx="170" cy="262" rx="124" ry="54"/>
+                <ellipse class="stk-fried" cx="170" cy="240" rx="124" ry="54"/>
+                <path class="stk-lead" d="M294 250 L326 262"/><text class="stk-label" x="332" y="268">Fried golden</text>
+              </g>
+              <g class="stk__layer" data-layer="3">
+                <path class="stk-glaze" d="M58 236 C58 206 108 192 170 192 C232 192 282 206 282 236 C282 252 270 262 262 264 C258 278 248 280 246 266 C220 276 200 280 176 280 C172 294 160 296 158 280 C130 278 104 272 90 262 C84 274 72 272 74 258 C64 252 58 244 58 236 Z"/>
+                <path class="stk-lead" d="M282 226 L326 226"/><text class="stk-label" x="332" y="232">Glaze</text>
+              </g>
+              <ellipse class="stk-hole" cx="170" cy="238" rx="38" ry="16"/>
+              <g class="stk__layer" data-layer="4">
+                <g class="stk-sprinkle">
+                  <rect x="96" y="214" width="14" height="4" rx="2" transform="rotate(-30 103 216)"/>
+                  <rect x="128" y="204" width="14" height="4" rx="2" transform="rotate(20 135 206)"/>
+                  <rect x="200" y="206" width="14" height="4" rx="2" transform="rotate(-50 207 208)"/>
+                  <rect x="234" y="220" width="14" height="4" rx="2" transform="rotate(35 241 222)"/>
+                  <rect x="112" y="256" width="14" height="4" rx="2" transform="rotate(60 119 258)"/>
+                  <rect x="218" y="256" width="14" height="4" rx="2" transform="rotate(-15 225 258)"/>
+                </g>
+                <g class="stk-sprinkle-2">
+                  <rect x="158" y="200" width="14" height="4" rx="2" transform="rotate(-10 165 202)"/>
+                  <rect x="80" y="238" width="14" height="4" rx="2" transform="rotate(80 87 240)"/>
+                  <rect x="250" y="240" width="14" height="4" rx="2" transform="rotate(-70 257 242)"/>
+                  <rect x="164" y="264" width="14" height="4" rx="2" transform="rotate(25 171 266)"/>
+                  <rect x="196" y="230" width="14" height="4" rx="2" transform="rotate(70 203 232)" class="stk-sprinkle-3"/>
+                  <rect x="130" y="232" width="14" height="4" rx="2" transform="rotate(-60 137 234)" class="stk-sprinkle-3"/>
+                </g>
+                <path class="stk-lead" d="M262 206 L326 170"/><text class="stk-label" x="332" y="176">Sprinkles</text>
+              </g>
+            </g>
+            <g class="stk__done" aria-hidden="true">
+              <circle class="stk-check-ring" cx="470" cy="56" r="26"/>
+              <path class="stk-check" d="M458 57 L467 66 L483 47"/>
+            </g>
+          </svg>
+          <figcaption>
+            <p class="stk__caption">Example order. Your real top seller goes here.</p>
+            <p class="ph__inline">Placeholder: the shop picks its real top seller and what goes in it</p>
+          </figcaption>
+          <div class="stk__controls" hidden>
+            <button type="button" class="btn stk__back">Back</button>
+            <p class="stk__count" aria-live="polite">Layer 4 of 4</p>
+            <button type="button" class="btn btn--primary stk__next">Start over</button>
+          </div>
+        </figure>
       </div>
     </div>
   </section>
@@ -166,8 +292,8 @@
     <div class="container reviews">
       <div class="reviews__score">
         <h2 id="reviews-title">What Avenue U says.</h2>
-        <p class="score"><span class="score__num">4.0</span><span class="score__of">stars on Google</span></p>
-        <p>From 672 reviews.</p>
+        <p class="score"><span class="score__num odo" data-odo>4.0</span><span class="score__of">stars on Google</span></p>
+        <p>From <span class="odo" data-odo>672</span> reviews.</p>
         <a class="link" href="https://www.google.com/maps/place/Shaikh%27s+Place/data=!4m7!3m6!1s0x89c2448c60cf76d1:0x1360a9787d3bb9db!8m2!3d40.5989853!4d-73.9562163!16s%2Fg%2F1thd2q7c!19sChIJ0XbPYIxEwokR27k7fXipYBM?hl=en" target="_blank" rel="noopener">Read all 672 reviews on Google</a>
       </div>
       <ul class="reviews__cards">

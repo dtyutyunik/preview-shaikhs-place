@@ -5,6 +5,12 @@ A free one-page concept preview made by Dmitriy to show the owner of Shaikh's Pl
 ## Facts used
 Only these: name, "bakery" category, address, phone (718) 375-2572, open 24 hours every day (Google Maps, 2026-12-20), Google rating 4.0 from 672 reviews, map location, and the Facebook page link. Nothing else is claimed.
 
+## Creative pieces (v2)
+- **Build your order (signature piece).** An illustrated example order, drawn in SVG, that stacks layer by layer: bottom half, spread, fillings, sesame top. A small toggle switches to a glazed donut example (ring, fry, glaze, sprinkles). On desktop each layer drops in as you scroll past its step; on phones it is a simple tap-through (Back / Next layer). It is an **illustration and an example only**, labeled "Example order. Your real top seller goes here." We do not know the shop's menu: the owner picks the real top seller and what goes in it. With JavaScript off or reduced motion on, the full stack shows still.
+- **Number odometer** on the 4.0 rating and 672 review count: the digits roll up once when they come into view.
+- **Checkmark draw** when the example order is complete.
+- **Pastry trail** in the hero: small illustrated pastries follow the mouse on desktop only (off on touch screens and with reduced motion).
+
 ## Placeholders the owner must fill
 Every dashed box labeled "Placeholder" needs real information from the owner:
 - Fresh today strip: today's specials (the items shown are labeled examples).
@@ -14,6 +20,7 @@ Every dashed box labeled "Placeholder" needs real information from the owner:
 - Three review cards: the owner's chosen Google reviews (quoted only with their OK).
 - Instagram strip: their posts once the account exists.
 - Shop photo.
+- Build your order: the real top seller and its layers (the bagel and donut are examples).
 
 To drop in photos without editing HTML, call `hallmarkSlots({ shopfront: "photos/shop.jpg", "ig-1": "photos/ig1.jpg" })` from a script tag.
 
