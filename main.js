@@ -1,146 +1,200 @@
-// Shaikh's Place: today's row, open badge and the live sign, in New York time.
-// Hours: open 24 hours, every day (Google Maps, 2026-12-20).
-(function () {
-  var parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true
-  }).formatToParts(new Date());
-  var get = function (t) { var p = parts.find(function (x) { return x.type === t; }); return p ? p.value : ''; };
-  var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  var today = days[get('weekday')];
+// Shaikh's Donut Shoppe concept preview. Plain ES module, no build step.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none), (max-width: 860px)').matches;
+const NY = 'America/New_York';
 
-  var row = document.querySelector('[data-hours] tr[data-day="' + today + '"]');
-  if (row) row.classList.add('is-today');
+/* ---------- live clock (Brooklyn time) ---------- */
+const fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: NY, hour: 'numeric', minute: '2-digit' });
+const fmtHour = new Intl.DateTimeFormat('en-US', { timeZone: NY, hour: 'numeric', hourCycle: 'h23' });
+function tick() {
+  const now = new Date();
+  const t = fmtTime.format(now);
+  document.querySelectorAll('[data-clock]').forEach(el => { el.textContent = `Open now. It's ${t} in Brooklyn.`; });
+  document.querySelectorAll('[data-clock-long]').forEach(el => { el.textContent = `It's ${t} on Avenue U, and the shop is open. Open 24 hours, every day.`; });
+  drawDial(parseInt(fmtHour.format(now), 10) % 24);
+}
 
-  // Open every hour of every day, so the badge is always "Open now".
-  var open = true;
-  ['sign-badge', 'hours-badge'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = open ? 'Open now' : 'Closed now';
-    el.className = 'badge ' + (open ? 'badge--open' : 'badge--closed');
+/* ---------- 24-hour neon dial ---------- */
+const dial = document.querySelector('[data-dial]');
+function drawDial(hour) {
+  if (!dial) return;
+  const cx = 100, cy = 100, r = 80, gap = 0.35;
+  const arc = (a0, a1) => {
+    const p = a => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+  };
+  let s = '<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  for (let h = 0; h < 24; h++) {
+    s += `<path class="seg${h === hour ? ' now' : ''}" d="${arc(h * 15 + gap, (h + 1) * 15 - gap)}"/>`;
+  }
+  const now = new Date();
+  const mins = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: NY, minute: 'numeric' }).format(now), 10) || 0;
+  const ang = (hour + mins / 60) * 15 * Math.PI / 180;
+  const hx = cx + 66 * Math.sin(ang), hy = cy - 66 * Math.cos(ang);
+  s += `<circle class="pin" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4"/>`;
+  [['12a', 0], ['6a', 90], ['12p', 180], ['6p', 270]].forEach(([l, a]) => {
+    const x = cx + 104 * Math.sin(a * Math.PI / 180), y = cy - 104 * Math.cos(a * Math.PI / 180);
+    s += `<text class="tick" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${l}</text>`;
   });
+  dial.innerHTML = s;
+}
+tick();
+setInterval(tick, 30000);
 
-  var time = document.getElementById('sign-time');
-  var note = document.getElementById('sign-note');
-  if (time) time.textContent = get('hour') + ':' + get('minute') + ' ' + get('dayPeriod').toLowerCase();
-  if (note) note.textContent = 'That is New York time. We are open, like every hour of every day.';
-})();
+/* ---------- pick a dozen ---------- */
+// Example names only, picked from what the photos show. Not the shop's menu.
+const DONUTS = [
+  { id: 'rainbow', name: 'Rainbow sprinkle', w: 320, h: 311, c: '#F4A7B9' },
+  { id: 'chocolate', name: 'Chocolate glazed', w: 291, h: 320, c: '#9ED9B6' },
+  { id: 'pink', name: 'Pink sprinkle', w: 320, h: 286, c: '#FFD36E' },
+  { id: 'glazed', name: 'Glazed', w: 320, h: 262, c: '#9FD3F2' },
+  { id: 'sugar-ring', name: 'Powdered ring', w: 320, h: 309, c: '#9ED9B6' },
+  { id: 'cinnamon', name: 'Cinnamon sugar', w: 320, h: 317, c: '#F4A7B9' },
+  { id: 'caramel', name: 'Caramel drizzle', w: 320, h: 291, c: '#9FD3F2' },
+  { id: 'powdered', name: 'Sugar dusted', w: 285, h: 320, c: '#FFD36E' },
+];
+const src = d => `assets/donuts/${d.id}.webp`;
+const caseEl = document.querySelector('[data-case]');
+const tray = document.querySelector('[data-tray]');
+const boxEl = document.querySelector('[data-box]');
+const countEl = document.querySelector('[data-count]');
+const summaryEl = document.querySelector('[data-summary]');
+const box = new Array(12).fill(null);
 
-// Motion pieces: number odometer, the "Build your order" stack, and the hero pastry trail.
-(function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+DONUTS.forEach((d, i) => {
+  const li = document.createElement('li');
+  li.className = 'case__item';
+  li.innerHTML = `<button type="button" class="pick" aria-label="Add ${d.name} to the box">
+      <img src="${src(d)}" width="${d.w}" height="${d.h}" alt="" loading="lazy">
+      <span class="pick__card" style="--c:${d.c};--r:${(i % 3 - 1) * 1.6}deg">${d.name}</span>
+    </button>`;
+  li.querySelector('button').addEventListener('click', e => add(d, e.currentTarget.querySelector('img')));
+  caseEl.appendChild(li);
+});
+for (let i = 0; i < 12; i++) {
+  const li = document.createElement('li');
+  li.className = 'slot';
+  li.dataset.n = i + 1;
+  tray.appendChild(li);
+}
+const slots = [...tray.children];
 
-  // Number odometer: each digit rolls up to its value once, when it comes into view.
-  var odos = Array.prototype.slice.call(document.querySelectorAll('[data-odo]'));
-  if (!reduce && 'IntersectionObserver' in window) {
-    odos.forEach(function (el) {
-      var text = el.textContent;
-      el.setAttribute('aria-label', text);
-      el.textContent = '';
-      text.split('').forEach(function (ch, i) {
-        if (/\d/.test(ch)) {
-          var col = document.createElement('span');
-          col.className = 'odo__col';
-          col.setAttribute('aria-hidden', 'true');
-          var strip = document.createElement('span');
-          strip.className = 'odo__strip';
-          strip.style.setProperty('--d', ch);
-          strip.style.transitionDelay = (i * 90) + 'ms';
-          for (var n = 0; n <= 9; n++) { var s = document.createElement('span'); s.textContent = n; strip.appendChild(s); }
-          col.appendChild(strip);
-          el.appendChild(col);
-        } else {
-          var c = document.createElement('span');
-          c.setAttribute('aria-hidden', 'true');
-          c.textContent = ch;
-          el.appendChild(c);
-        }
-      });
-    });
-    var odoIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-on');
-        odoIO.unobserve(e.target);
-      });
-    }, { threshold: 0.6 });
-    odos.forEach(function (el) { odoIO.observe(el); });
+function render() {
+  const n = box.filter(Boolean).length;
+  countEl.textContent = n;
+  boxEl.classList.toggle('is-full', n === 12);
+  if (n === 0) summaryEl.textContent = 'Your order shows up here, ready to read out on the phone.';
+  else {
+    const tally = {};
+    box.forEach(d => { if (d) tally[d.name] = (tally[d.name] || 0) + 1; });
+    const list = Object.entries(tally).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', ');
+    summaryEl.textContent = n === 12 ? `Read this out on the phone: ${list}.` : `So far: ${list}. ${12 - n} to go.`;
+  }
+}
+
+function fill(i, d) {
+  box[i] = d;
+  const slot = slots[i];
+  slot.classList.add('is-filled');
+  const r = Math.round(Math.random() * 40 - 20);
+  slot.innerHTML = `<button type="button" aria-label="Take ${d.name} out of the box"><img src="${src(d)}" alt="" style="--r:${r}deg"></button>`;
+  slot.querySelector('button').addEventListener('click', () => remove(i));
+  if (!reduce) slot.querySelector('img').animate(
+    [{ transform: `rotate(${r - 40}deg) scale(1.2)` }, { transform: `rotate(${r}deg) scale(.92)` }, { transform: `rotate(${r}deg) scale(1)` }],
+    { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+
+function remove(i) {
+  box[i] = null;
+  slots[i].classList.remove('is-filled');
+  slots[i].innerHTML = '';
+  render();
+}
+
+function add(d, fromImg) {
+  const i = box.indexOf(null);
+  if (i === -1) {
+    boxEl.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 260 });
+    return;
+  }
+  box[i] = d; // reserve the slot now so quick taps fill in order
+  render();
+  const slot = slots[i];
+  if (reduce || !fromImg) { fill(i, d); render(); return; }
+  const a = fromImg.getBoundingClientRect();
+  const b = slot.getBoundingClientRect();
+  const fly = new Image();
+  fly.src = src(d);
+  fly.className = 'flyer';
+  Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+  document.body.appendChild(fly);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const s = b.width / a.width;
+  const lift = Math.min(-80, dy * .25 - 120);
+  fly.animate([
+    { transform: 'translate(0,0) rotate(0) scale(1)' },
+    { transform: `translate(${dx * .5}px, ${dy * .5 + lift}px) rotate(200deg) scale(${(1 + s) / 2 * 1.08})`, offset: .55 },
+    { transform: `translate(${dx}px, ${dy}px) rotate(360deg) scale(${s})` },
+  ], { duration: 620, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
+  setTimeout(() => {
+    fly.remove();
+    if (box[i] === d) fill(i, d);
+    render();
+  }, 600);
+}
+
+document.querySelector('[data-empty]').addEventListener('click', () => { box.forEach((_, i) => remove(i)); });
+document.querySelector('[data-surprise]').addEventListener('click', () => {
+  const picks = [...caseEl.querySelectorAll('.pick img')];
+  let k = 0;
+  box.forEach((v, i) => {
+    if (v) return;
+    const j = Math.floor(Math.random() * DONUTS.length);
+    setTimeout(() => add(DONUTS[j], picks[j]), reduce ? 0 : k++ * 90);
+  });
+});
+render();
+
+/* ---------- mobile call bar after the hero buttons leave view ---------- */
+const bar = document.querySelector('.callbar');
+const heroActions = document.querySelector('.hero__actions');
+if (bar && heroActions && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(heroActions);
+}
+
+/* ---------- scroll motion: Lenis + GSAP ScrollTrigger, desktop only ---------- */
+function load(url) {
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = url; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+async function motion() {
+  await load('https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js');
+  await load('https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js');
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (!touch) {
+    await load('https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js');
+    const lenis = new window.Lenis({ lerp: 0.11 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); }
+    }));
   }
 
-  // Build your order: layers drop in by step. Without JS or with reduced motion
-  // the full stack shows. Desktop follows the scroll; small screens tap Back / Next.
-  var stk = document.querySelector('.stk');
-  if (stk) {
-    var steps = Array.prototype.slice.call(stk.querySelectorAll('.stk__step'));
-    var layers = Array.prototype.slice.call(stk.querySelectorAll('.stk__layer'));
-    var count = stk.querySelector('.stk__count');
-    var next = stk.querySelector('.stk__next');
-    var back = stk.querySelector('.stk__back');
-    var toggle = stk.querySelector('.stk__toggle');
-    var MAX = 4;
-    var current = MAX;
+  gsap.to('.window__img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.strip__img', { yPercent: -18 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.strip', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.pick', { y: 40, opacity: 0, duration: .6, stagger: .05, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.case', start: 'top 75%' } });
+  gsap.from('.dial .seg', { opacity: 0, duration: .05, stagger: .04, scrollTrigger: { trigger: '.dial', start: 'top 80%' } });
 
-    function show(n) {
-      current = Math.max(1, Math.min(MAX, n));
-      layers.forEach(function (l) { l.classList.toggle('is-on', +l.getAttribute('data-layer') <= current); });
-      steps.forEach(function (s) { s.classList.toggle('is-active', +s.getAttribute('data-step') === current); });
-      stk.classList.toggle('is-done', current === MAX);
-      if (count) count.textContent = 'Layer ' + current + ' of ' + MAX;
-      if (next) next.textContent = current === MAX ? 'Start over' : 'Next layer';
-      if (back) back.disabled = current === 1;
-    }
-
-    toggle.hidden = false;
-    toggle.querySelectorAll('.stk__mode').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var mode = b.getAttribute('data-mode');
-        stk.setAttribute('data-mode', mode);
-        toggle.querySelectorAll('.stk__mode').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-        if (stk.classList.contains('is-staged')) { var keep = current; show(1); setTimeout(function () { show(keep); }, 60); }
-      });
-    });
-
-    if (!reduce) {
-      stk.classList.add('is-staged');
-      stk.querySelector('.stk__controls').hidden = false;
-      next.addEventListener('click', function () { show(current === MAX ? 1 : current + 1); });
-      back.addEventListener('click', function () { show(current - 1); });
-
-      var wide = window.matchMedia('(min-width: 60rem)');
-      if (wide.matches && 'IntersectionObserver' in window) {
-        show(1);
-        var stepIO = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) show(+e.target.getAttribute('data-step')); });
-        }, { rootMargin: '-45% 0px -45% 0px' });
-        steps.forEach(function (s) { stepIO.observe(s); });
-      } else {
-        show(MAX);
-      }
-    }
-  }
-
-  // Hero pastry trail: desktop with a mouse only, small illustrated pastries.
-  var hero = document.querySelector('.hero');
-  var trail = hero && hero.querySelector('.trail');
-  if (trail && !reduce && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 60rem)').matches) {
-    var shapes = [
-      '<svg viewBox="0 0 56 56"><circle class="tr-crust" cx="28" cy="28" r="22"/><circle class="tr-hole" cx="28" cy="28" r="7"/><g class="tr-seed"><ellipse cx="18" cy="18" rx="2.4" ry="1.3"/><ellipse cx="36" cy="16" rx="2.4" ry="1.3"/><ellipse cx="40" cy="34" rx="2.4" ry="1.3"/><ellipse cx="20" cy="38" rx="2.4" ry="1.3"/></g></svg>',
-      '<svg viewBox="0 0 56 56"><circle class="tr-fried" cx="28" cy="28" r="22"/><path class="tr-glaze" d="M10 26 C10 14 20 8 28 8 C38 8 46 14 46 26 C46 32 42 34 40 32 C38 38 34 38 33 34 C28 36 22 36 20 33 C18 36 14 36 14 31 C11 30 10 28 10 26 Z"/><circle class="tr-hole" cx="28" cy="27" r="7"/></svg>',
-      '<svg viewBox="0 0 56 56"><path class="tr-crust" d="M6 38 C10 22 22 12 28 12 C34 12 46 22 50 38 C44 34 40 36 38 40 C34 34 22 34 18 40 C16 36 12 34 6 38 Z"/><path class="tr-line" d="M22 16 L26 34 M34 16 L30 34"/></svg>'
-    ];
-    var lastX = -999, lastY = -999, k = 0;
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top;
-      if (Math.hypot(x - lastX, y - lastY) < 90) return;
-      lastX = x; lastY = y;
-      if (trail.childElementCount > 8) trail.firstElementChild.remove();
-      var d = document.createElement('span');
-      d.className = 'trail__item';
-      d.innerHTML = shapes[k++ % shapes.length];
-      d.style.transform = 'translate(' + (x - 28) + 'px,' + (y - 28) + 'px) rotate(' + (Math.random() * 60 - 30) + 'deg)';
-      d.addEventListener('animationend', function () { d.remove(); }, { once: true });
-      trail.appendChild(d);
-    });
-  }
-})();
+  // marquee speeds up with scroll velocity
+  const track = document.querySelector('.marquee__track');
+  const anim = track && track.getAnimations()[0];
+  if (anim) ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => { anim.playbackRate = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 5); } });
+  if (anim) gsap.ticker.add(() => { anim.playbackRate += (1 - anim.playbackRate) * .06; });
+}
+if (!reduce) motion().catch(() => { /* page works without motion */ });
